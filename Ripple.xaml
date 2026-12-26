@@ -1,0 +1,82 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Ripple • System audio recorder" Width="348" Height="208" WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent" Topmost="True" ShowInTaskbar="True" FontFamily="Segoe UI" Foreground="#F6F8FF" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+<Window.Resources>
+    <Style TargetType="Button">
+        <Setter Property="Background" Value="#263346"/>
+        <Setter Property="Foreground" Value="#EBF1F8"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="Button">
+                <Border x:Name="btn" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                  <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="btn" Property="Opacity" Value=".83"/></Trigger>
+                    <Trigger Property="IsPressed" Value="True"><Setter TargetName="btn" Property="Opacity" Value=".65"/></Trigger>
+                    <Trigger Property="IsEnabled" Value="False"><Setter TargetName="btn" Property="Opacity" Value=".46"/></Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="top" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Width" Value="28"/><Setter Property="Height" Value="26"/><Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Foreground" Value="#B5C1D3"/><Setter Property="Background" Value="Transparent"/>
+        <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="12"/>
+    </Style>
+</Window.Resources>
+<Border Background="#101925" CornerRadius="15" BorderBrush="#425369" BorderThickness="1" Padding="13,8,13,10">
+<Grid>
+<Grid.RowDefinitions>
+    <RowDefinition Height="27"/><RowDefinition Height="47"/><RowDefinition Height="39"/><RowDefinition Height="35"/><RowDefinition Height="*"/>
+</Grid.RowDefinitions>
+<Grid x:Name="Bar" Background="Transparent" Margin="3,0,-4,0">
+<StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+    <Path Stroke="#57E3C5" StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M 1,7 L 1,11 M 6,3 L 6,15 M 11,0 L 11,18 M 16,5 L 16,13 M 21,7 L 21,11" VerticalAlignment="Center"/>
+    <TextBlock Text="Ripple" FontWeight="Bold" FontSize="15" Margin="9,0,9,1"/>
+    <TextBlock Text="SYSTEM AUDIO" Foreground="#9EADC3" FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center" ToolTip="Everything playing on the default output. No microphone."/>
+</StackPanel>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+    <Button Style="{StaticResource top}" x:Name="Mini" Content="&#xE73F;" ToolTip="Compact view"/>
+    <Button Style="{StaticResource top}" x:Name="MinBtn" Content="&#xE921;" ToolTip="Minimize"/>
+    <Button Style="{StaticResource top}" x:Name="Quit" Content="&#xE8BB;" ToolTip="Close"/>
+</StackPanel>
+</Grid>
+<Grid Grid.Row="1" Margin="2,0,2,0">
+    <TextBlock x:Name="Time" FontFamily="Consolas" FontSize="26" FontWeight="SemiBold" Text="00:00:00" VerticalAlignment="Center" ToolTip="Time saved, excluding pauses"/>
+    <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center">
+        <TextBlock x:Name="State" Text="Ready" Foreground="#57E3C5" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+        <StackPanel x:Name="Level" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,5,0,1"/>
+    </StackPanel>
+</Grid>
+<Grid Grid.Row="2">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width=".91*"/></Grid.ColumnDefinitions>
+    <Button x:Name="Record" Background="#FF716A" Foreground="#260F15" Margin="0,0,4,0" ToolTip="Start recording the current default playback device">
+        <StackPanel Orientation="Horizontal"><Ellipse Height="11" Width="11" Fill="#43161C"/><TextBlock Margin="7,0,0,1" Text="Record"/></StackPanel>
+    </Button>
+    <Button x:Name="Pause" Grid.Column="1" Margin="4,0,4,0" IsEnabled="False" ToolTip="Manual pause locks recording until you resume">
+        <StackPanel Orientation="Horizontal"><Path x:Name="PauseIcon" Data="M0,0 H4 V12 H0 Z M7,0 H11 V12 H7 Z" Fill="#E7F0FF" VerticalAlignment="Center"/><TextBlock x:Name="PauseText" Margin="7,0,0,1" Text="Pause"/></StackPanel>
+    </Button>
+    <Button x:Name="StopBtn" Grid.Column="2" Margin="4,0,0,0" IsEnabled="False" ToolTip="Stop and save this recording">
+        <StackPanel Orientation="Horizontal"><Rectangle Height="11" Width="11" RadiusX="2" RadiusY="2" Fill="#E7F0FF"/><TextBlock Margin="7,0,0,1" Text="Stop"/></StackPanel>
+    </Button>
+</Grid>
+<Grid Grid.Row="3" x:Name="Controls" Margin="2,1,0,0">
+    <CheckBox x:Name="Auto" IsChecked="True" Content="Auto-pause after 2s silence" VerticalAlignment="Center" VerticalContentAlignment="Center" FontSize="12" Foreground="#CBD8E9" ToolTip="Starts on sound. Pauses on silence. Resumes on any system audio."/>
+    <Button x:Name="Format" Content="MP3" Width="54" Height="23" HorizontalAlignment="Right" Foreground="#75E6CC" FontSize="11" ToolTip="Switch MP3 / WAV"/>
+</Grid>
+<Grid Grid.Row="4" x:Name="Files">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="38"/></Grid.ColumnDefinitions>
+    <Button x:Name="PathBtn" Background="#1B283A" HorizontalContentAlignment="Left" Padding="0">
+        <Grid Width="261"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="22"/></Grid.ColumnDefinitions>
+          <TextBlock x:Name="FileName" FontSize="12" Foreground="#DEEAFA" FontWeight="Normal" Margin="4,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+          <TextBlock Text="&#xE70F;" FontFamily="Segoe MDL2 Assets" Grid.Column="1" HorizontalAlignment="Center" Foreground="#A4B5CC" VerticalAlignment="Center" FontSize="13"/>
+        </Grid>
+    </Button>
+    <Button x:Name="Folder" Grid.Column="1" Margin="5,0,0,0" Background="#1B283A" ToolTip="Open recordings folder" ><Path Stroke="#D5E0EE" StrokeThickness="1.4" StrokeLineJoin="Round" Data="M0 2 H6 L8 4 H16 V15 H0 Z M0 6 H16"/></Button>
+</Grid>
+</Grid>
+</Border></Window>
